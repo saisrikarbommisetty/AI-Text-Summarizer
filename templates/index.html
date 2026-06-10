@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🤖 AI Text Summarizer</h1>
+
+        <p>
+            Transform lengthy content into concise,
+            meaningful insights instantly.
+        </p>
+
+    </div>
+
+    <form action="/summarize" method="POST">
+
+        <textarea
+            name="text"
+            placeholder="Paste your article, notes, research paper or content here..."
+            required>{{ original_text if original_text else '' }}</textarea>
+
+        <button type="submit">
+            ✨ Generate Summary
+        </button>
+
+    </form>
+
+    {% if summary %}
+
+    <div class="summary-section">
+
+        <div class="badge">
+            ✨ AI Generated Summary
+        </div>
+
+        <h2>📄 Summary</h2>
+
+        <div class="summary-box">
+            <pre>{{ summary }}</pre>
+        </div>
+
+    </div>
+
+    <div class="insight-box">
+
+        <h2>🧠 AI Insights</h2>
+
+        <p>
+            The system retained approximately
+            <b>{{ similarity }}%</b>
+            of the key information from the source content.
+        </p>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="card">
+            <h3>{{ original_words }}</h3>
+            <p>Original Words</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ summary_words }}</h3>
+            <p>Summary Words</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ compression_ratio }}%</h3>
+            <p>Compression</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ similarity }}%</h3>
+            <p>Similarity</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ quality_score }}%</h3>
+            <p>Quality Score</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ processing_time }}</h3>
+            <p>Seconds</p>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
